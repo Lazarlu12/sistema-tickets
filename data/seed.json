@@ -1,0 +1,13 @@
+{
+  "users": [
+    { "id": "U-001", "name": "Luca", "email": "ana.gomez@empresa.com", "department": "Recursos Humanos" },
+    { "id": "U-002", "name": "Carlos Ruiz", "email": "cruiz@empresa.com", "department": "Ventas" }
+  ],
+  "technicians": [
+    { "id": "T-001", "name": "Laura Martínez", "specialty": "Redes", "priority": "Alta" },
+    { "id": "T-002", "name": "Diego Torres", "specialty": "Software", "priority": "Media" }
+  ],
+  "tickets": [
+    { "id": "TK-1001", "title": "Sin acceso al ERP", "description": "No puedo loguearme en el sistema de ventas desde esta mañana.", "category": "Software", "status": "Abierto", "userId": "U-002", "techId": "T-002" }
+  ]
+}

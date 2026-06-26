@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Dashboard | Sistema de Gestión de Soporte y Tickets IT</title>
+    <meta name="description" content="Plataforma de gestión de soporte técnico. Administre usuarios, técnicos y el ciclo de vida completo de los tickets de soporte corporativo.">
+    
+    <link rel="stylesheet" href="./styles/styles.css">
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar" aria-label="Menú principal">
+            <div class="sidebar-header">
+                <h1>Sistema de Soporte</h1> 
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><button type="button" class="nav-btn active" data-target="view-tickets">Tickets</button></li>
+                    <li><button type="button" class="nav-btn" data-target="view-users">Usuarios</button></li>
+                    <li><button type="button" class="nav-btn" data-target="view-technicians">Técnicos</button></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section id="view-tickets" class="view-section active">
+                <header class="section-header">
+                    <h2>Módulo de Tickets</h2>
+                    <p>Gestión y seguimiento de incidencias</p>
+                </header>
+                <div class="grid-layout">
+                    <article class="card form-card">
+                        <h3>Registrar Nuevo Ticket</h3>
+                        <form id="form-ticket" class="needs-validation" novalidate>
+                            <div class="form-group">
+                                <label for="ticket-title">Título del Problema</label>
+                                <input type="text" id="ticket-title" name="title" required placeholder="Ej: Falla en servidor de correos">
+                            </div>
+                            <div class="form-group">
+                                <label for="ticket-desc">Descripción</label>
+                                <textarea id="ticket-desc" name="description" rows="3" required placeholder="Detalle el error..."></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ticket-category">Categoría</label>
+                                    <select id="ticket-category" name="category" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Software">Software</option>
+                                        <option value="Redes">Redes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ticket-status">Estado</label>
+                                    <select id="ticket-status" name="status" required>
+                                        <option value="Abierto" selected>Abierto</option>
+                                        <option value="En Progreso">En Progreso</option>
+                                        <option value="Resuelto">Resuelto</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ticket-user">Usuario Solicitante</label>
+                                    <select id="ticket-user" name="userId" required>
+                                        </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ticket-tech">Técnico Asignado</label>
+                                    <select id="ticket-tech" name="techId" required>
+                                        </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Guardar Ticket</button>
+                        </form>
+                    </article>
+
+                    <article class="card list-card">
+                        <h3>Listado de Tickets</h3>
+                        <div class="table-responsive">
+                            <table id="table-tickets" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Estado</th>
+                                        <th>Categoría</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="view-users" class="view-section" hidden>
+                <header class="section-header">
+                    <h2>Módulo de Usuarios</h2>
+                </header>
+                <div class="grid-layout">
+                    <article class="card form-card">
+                        <h3>Alta de Usuario</h3>
+                        <form id="form-user" class="needs-validation" novalidate>
+                            <div class="form-group">
+                                <label for="user-name">Nombre Completo</label>
+                                <input type="text" id="user-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-email">Correo Electrónico</label>
+                                <input type="email" id="user-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="user-dept">Departamento / Empresa</label>
+                                <input type="text" id="user-dept" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+                        </form>
+                    </article>
+                    <article class="card list-card">
+                        <h3>Directorio de Usuarios</h3>
+                        <div class="table-responsive">
+                            <table id="table-users" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Email</th>
+                                        <th>Departamento</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="view-technicians" class="view-section" hidden>
+                <header class="section-header">
+                    <h2>Módulo de Técnicos</h2>
+                </header>
+                <div class="grid-layout">
+                    <article class="card form-card">
+                        <h3>Alta de Técnico</h3>
+                        <form id="form-tech" class="needs-validation" novalidate>
+                            <div class="form-group">
+                                <label for="tech-name">Nombre Completo</label>
+                                <input type="text" id="tech-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tech-spec">Especialidad</label>
+                                <input type="text" id="tech-spec" placeholder="Ej: Redes, Backend, Hardware" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tech-priority">Prioridad Asignada</label>
+                                <select id="tech-priority" required>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Media">Media</option>
+                                    <option value="Baja">Baja</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Registrar Técnico</button>
+                        </form>
+                    </article>
+                    <article class="card list-card">
+                        <h3>Plantilla Técnica</h3>
+                        <div class="table-responsive">
+                            <table id="table-technicians" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Especialidad</th>
+                                        <th>Prioridad</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <dialog id="edit-modal" class="modal">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="modal-title">Editar Registro</h3>
+                <button type="button" class="btn-close" id="btn-close-modal" aria-label="Cerrar modal">✕</button>
+            </header>
+            <div class="modal-body">
+                <form id="form-edit" class="needs-validation" novalidate></form>
+            </div>
+            <footer class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
+                <button type="submit" form="form-edit" class="btn btn-primary">Guardar Cambios</button>
+            </footer>
+        </div>
+    </dialog>
+
+</body>
+</html>
